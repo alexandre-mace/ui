@@ -7,6 +7,8 @@ Le registry shadcn `@alexandremace` : thème et composants partagés, publiés s
 - `pnpm dev` développement
 - `pnpm build` build de production, et c'est le contrôle : il type-check et échoue sur une erreur de compilation
 - `pnpm lint`
+- `pnpm test` vérifie la fusion de `sync:upstream`.
+- `pnpm sync:upstream` reporte dans le kit les nouveautés de shadcn, sans toucher à nos écarts. Il se lance au début d'une propagation ; `upstream/`, la dernière version de shadcn vue, se commite avec le reste.
 - `pnpm registry:build` régénère les JSON de `public/r/`, et tourne déjà dans `dev` et `build`.
 - Ne jamais éditer `public/r/` à la main : ces fichiers sont générés depuis `registry.json`.
 

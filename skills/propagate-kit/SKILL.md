@@ -16,17 +16,20 @@ Diffuse un changement du registry (`~/dev/alex/ui`, publié sur
    `~/dev/alex/ui/src/components/alexandremace/` (ou le theme), commiter,
    pousser, attendre que le déploiement du registry soit `READY` : le CLI
    shadcn lit `ui.alexandremace.fr/r/{name}.json`, pas le disque.
-2. **Grouper avant de propager.** Si d'autres correctifs kit sont en
+2. **Prendre les nouveautés de shadcn.** `pnpm sync:upstream` dans le kit, puis relire le
+   diff, reporter à la main les composants qu'il nomme, et passer `pnpm lint`, `pnpm test`
+   et `pnpm build`. Un changement visible est montré à Alexandre avant d'être poussé.
+3. **Grouper avant de propager.** Si d'autres correctifs kit sont en
    discussion, les finir d'abord et propager une seule fois. Chaque
    propagation pousse jusqu'à 12 projets, et chaque push consomme un slot de
    déploiement Vercel (100/jour en fenêtre glissante). Leçon vécue : propager
    au fil de l'eau a brûlé le quota entier en une journée.
-3. **Propager** dans chaque projet consommateur :
+4. **Propager** dans chaque projet consommateur :
    ```bash
    npx shadcn@latest add -y -o @alexandremace/<item>
    ```
-4. **Vérifier les pièges connus** (voir ci-dessous) avant de commiter.
-5. **Commiter chaque projet** (`chore: propagation kit (<résumé>)`), pousser,
+5. **Vérifier les pièges connus** (voir ci-dessous) avant de commiter.
+6. **Commiter chaque projet** (`chore: propagation kit (<résumé>)`), pousser,
    et laisser les déploiements partir. Si le quota est atteint
    (`payment_required`), mettre en file avec un moniteur, un projet par cycle
    d'environ 13 minutes : jamais de rafale (403).

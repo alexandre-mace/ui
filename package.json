@@ -9,6 +9,7 @@
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "registry:build": "npx shadcn@latest build",
+    "test": "node --test scripts/*.test.mjs",
     "sync:upstream": "node scripts/sync-upstream.mjs"
   },
   "dependencies": {
