@@ -1,0 +1,8 @@
+allowBuilds:
+  "@biomejs/biome": false
+  "@swc/core": false
+  esbuild: false
+overrides:
+  # GHSA-ghv9-86vm-4v8m (injection de commande sous Windows) ; 7.1.2 plutôt que 7.1.0,
+  # qui cassait le dossier courant des fichiers batch.
+  cross-spawn@7: ^7.1.2
