@@ -31,8 +31,9 @@ foreground`, `primary` réservé aux actions, `text-pretty` sur les paragraphes 
 prose est `text-link` (souligné `decoration-primary/40`, plein au survol), jamais un `<a>` stylé à la
 main, et jamais le variant `link` du bouton qui garde ses classes de bouton.
 
-**Un tag n'est jamais transparent.** Badge `outline` et filtres portent `bg-card`, comme le bouton
-`outline`. Posé sur une carte, déjà en `bg-card`, un badge `outline` prend `bg-background`.
+**Un tag est blanc.** Badge `outline` et filtres portent `bg-white`, jamais transparents ni teintés.
+Le gris (`secondary`) est réservé aux tags secondaires, ou à distinguer deux familles côte à côte :
+sur les cartes du portfolio, la techno est blanche et le sujet gris.
 
 **Deux pièges du dépôt.** Le chrome du site (`src/components/ui/`) n'est pas le kit et peut dériver
 sans qu'on le voie ; un grep sur `src/` seul manque le dossier `registry/` à la racine. Et quand une
