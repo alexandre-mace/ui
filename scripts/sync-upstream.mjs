@@ -1,76 +1,104 @@
 /**
- * Synchronise les composants du kit avec le stock base-nova officiel.
+ * Reporte dans le kit les nouveautés des composants shadcn (style base-nova).
  *
- * La CLI shadcn installe le stock résolu (imports réécrits, icônes lucide)
- * dans fixtures/sync, puis on compare avec nos copies :
- * - Items "stock" : `--apply` écrase nos copies avec l'upstream résolu.
- * - Items "deviated" : écart assumé, l'upstream est écrit dans upstream/
- *   pour re-merger l'écart à la main.
+ * `upstream/` garde la dernière version de shadcn déjà vue. Seul ce qui a changé depuis
+ * entre dans nos copies, donc nos écarts restent sans avoir à être déclarés ici. Un
+ * composant dont shadcn et le kit ont touché le même endroit n'est pas modifié : le script
+ * le dit, et c'est à reporter à la main.
  *
- * Écarts au stock :
- * - button : variant outline sur bg-card (surfaces posées sur le fond sable),
- *   hover secondary en color-mix oklab (oklch perd la teinte avec l'encre)
- * - slider : piste h-1.5 bg-neutral-300/70, poignée size-4 (lisibilité)
- * - input : halo de focus adouci (ring-ring/25)
- * - input-group : même halo adouci que input
+ * Un composant ajouté à COMPONENTS commence par enregistrer sa version de référence :
+ * le comparer à la main ce jour-là, la synchro ne signale que la suite.
  */
 import { execSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { mergeStock, sameCode } from "./merge-stock.mjs";
 
-const STOCK = [
-  "switch",
+const COMPONENTS = [
+  "alert",
   "badge",
+  "button",
   "checkbox",
+  "command",
+  "dialog",
+  "input",
+  "input-group",
+  "separator",
+  "slider",
+  "switch",
+  "tabs",
+  "textarea",
   "toggle",
   "toggle-group",
-  "textarea",
-  "dialog",
-  "command",
 ];
-const DEVIATED = ["button", "slider", "input", "input-group", "tabs", "alert"];
-const APPLY = process.argv.includes("--apply");
 
 const localPath = (name) => `src/components/alexandremace/${name}.tsx`;
-const fixturePath = (name) => `fixtures/sync/components/ui/${name}.tsx`;
+// En .txt : ces fichiers servent à comparer, ni TypeScript ni Next ne doivent les compiler.
+const seenPath = (name) => `upstream/${name}.tsx.txt`;
 
-console.log("Installation du stock résolu dans fixtures/sync…");
-execSync(
-  `npx shadcn@latest add -y -o -c fixtures/sync ${[...STOCK, ...DEVIATED].join(" ")}`,
-  { stdio: "pipe" },
-);
-
-let changes = 0;
-
-for (const name of [...STOCK, ...DEVIATED]) {
-  // nos copies utilisent des imports relatifs (./x) portables ; le stock résolu
-  // utilise @/components/ui/x : on normalise avant de comparer.
-  const normalize = (code) =>
-    code.replaceAll('from "@/components/ui/', 'from "./');
-  const upstream = normalize(readFileSync(fixturePath(name), "utf8"));
-  const local = readFileSync(localPath(name), "utf8");
-
-  if (upstream.trim() === local.trim()) {
-    console.log(`= ${name} : à jour`);
-    continue;
-  }
-
-  changes++;
-  if (DEVIATED.includes(name)) {
-    mkdirSync("upstream", { recursive: true });
-    writeFileSync(`upstream/${name}.tsx`, upstream);
-    console.log(
-      `~ ${name} : upstream a bougé, écrit dans upstream/${name}.tsx (écart à re-merger à la main)`,
+// La CLI installe des dépendances à côté des composants : dans une copie, pas dans le dépôt.
+function fetchStock() {
+  const project = mkdtempSync(join(tmpdir(), "sync-upstream-"));
+  try {
+    cpSync("fixtures/sync", project, { recursive: true });
+    execSync(
+      `npx shadcn@latest add -y -o -c "${project}" ${COMPONENTS.join(" ")}`,
+      { stdio: "pipe" },
     );
-  } else if (APPLY) {
-    writeFileSync(localPath(name), upstream);
-    console.log(`✓ ${name} : mis à jour depuis l'upstream`);
-  } else {
-    console.log(`~ ${name} : upstream a bougé (relancer avec --apply)`);
+    return COMPONENTS.map((name) => ({
+      name,
+      stock: readFileSync(
+        join(project, `components/ui/${name}.tsx`),
+        "utf8",
+      ).replaceAll('from "@/components/ui/', 'from "./'),
+    }));
+  } finally {
+    rmSync(project, { recursive: true });
   }
 }
 
-console.log(
-  changes === 0
-    ? "\nKit aligné sur le stock officiel."
-    : `\n${changes} composant(s) avec du neuf upstream.`,
-);
+console.log("Lecture de la dernière version de shadcn…");
+mkdirSync("upstream", { recursive: true });
+const merged = [];
+const byHand = [];
+
+for (const { name, stock } of fetchStock()) {
+  if (!existsSync(seenPath(name))) {
+    writeFileSync(seenPath(name), stock);
+    console.log(`+ ${name} : version de référence enregistrée`);
+    continue;
+  }
+  const base = readFileSync(seenPath(name), "utf8");
+  if (sameCode(base, stock)) continue;
+
+  const local = readFileSync(localPath(name), "utf8");
+  const code = mergeStock({ base, local, stock });
+  if (code !== null) writeFileSync(localPath(name), code);
+  (code === null ? byHand : merged).push(name);
+  writeFileSync(seenPath(name), stock);
+}
+
+if (merged.length + byHand.length === 0) {
+  console.log("Rien de nouveau chez shadcn.");
+}
+if (merged.length > 0) {
+  console.log(`✓ Nouveautés reportées, à relire : ${merged.join(", ")}`);
+  console.log("  git diff --word-diff src/components/alexandremace");
+}
+if (byHand.length > 0) {
+  console.log(
+    `! Le kit a son propre réglage au même endroit, à reporter à la main : ${byHand.join(", ")}`,
+  );
+  console.log(
+    `  git diff --word-diff ${byHand.map((name) => seenPath(name)).join(" ")}`,
+  );
+}
