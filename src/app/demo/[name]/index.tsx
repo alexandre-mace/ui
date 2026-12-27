@@ -1,14 +1,18 @@
 import type { ReactElement, ReactNode } from "react";
 
 import { badge } from "@/app/demo/[name]/ui/badge";
+import { pageHero, toolShell } from "@/app/demo/[name]/ui/blocks-am";
 import { brand } from "@/app/demo/[name]/ui/brand";
 import { button } from "@/app/demo/[name]/ui/button";
 import { checkbox } from "@/app/demo/[name]/ui/checkbox";
 import { climatelabBadge } from "@/app/demo/[name]/ui/climatelab-badge";
 import { input } from "@/app/demo/[name]/ui/input";
-import { madeWithLove } from "@/app/demo/[name]/ui/made-with-love";
-import { tagFilter } from "@/app/demo/[name]/ui/tag-filter";
-import { toggleGroupAm } from "@/app/demo/[name]/ui/toggle-group-am";
+import {
+  alertDemo,
+  backToTopDemo,
+  linkCardDemo,
+  searchTriggerDemo,
+} from "@/app/demo/[name]/ui/kit-nouveaux";
 import {
   commandDemo,
   dialogDemo,
@@ -17,17 +21,13 @@ import {
   textareaDemo,
   toggleDemo,
 } from "@/app/demo/[name]/ui/kit-primitives";
+import { madeWithLove } from "@/app/demo/[name]/ui/made-with-love";
 import { slider } from "@/app/demo/[name]/ui/slider";
 import { switchDemo } from "@/app/demo/[name]/ui/switch";
 import { tabs } from "@/app/demo/[name]/ui/tabs";
+import { tagFilter } from "@/app/demo/[name]/ui/tag-filter";
 import { textLink } from "@/app/demo/[name]/ui/text-link";
-import { pageHero, toolShell } from "@/app/demo/[name]/ui/blocks-am";
-import {
-  alertDemo,
-  backToTopDemo,
-  linkCardDemo,
-  searchTriggerDemo,
-} from "@/app/demo/[name]/ui/kit-nouveaux";
+import { toggleGroupAm } from "@/app/demo/[name]/ui/toggle-group-am";
 
 interface Demo {
   name: string; // this must match the `registry.json` name

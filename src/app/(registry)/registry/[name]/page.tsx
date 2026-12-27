@@ -43,7 +43,9 @@ export default async function RegistryItemPage({
 
       <ComponentCard
         component={component}
-        baseUrl={process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "ui.alexandremace.fr"}
+        baseUrl={
+          process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "ui.alexandremace.fr"
+        }
         prompt={getPrompt()}
       />
     </div>

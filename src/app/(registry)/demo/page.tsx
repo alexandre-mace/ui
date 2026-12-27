@@ -13,8 +13,8 @@ export default function DemoIndexPage() {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 p-6 md:p-10">
       <header className="flex flex-col gap-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight">Demo</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="font-semibold text-2xl tracking-tight">Demo</h1>
+        <p className="text-muted-foreground text-sm">
           Tous les composants du kit, rendus d&apos;un coup.
         </p>
       </header>
@@ -23,7 +23,7 @@ export default function DemoIndexPage() {
         const item = getRegistryItem(key);
         return (
           <section key={key} className="flex flex-col gap-3">
-            <h2 className="font-mono text-sm text-muted-foreground">
+            <h2 className="font-mono text-muted-foreground text-sm">
               {item?.title ?? demo.name}
             </h2>
             <div className="flex flex-wrap items-center gap-x-10 gap-y-6 rounded-lg border bg-card p-6">

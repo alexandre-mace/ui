@@ -1,1 +1,3 @@
-export function cn(...i: unknown[]) { return i.join(" "); }
+export function cn(...i: unknown[]) {
+  return i.join(" ");
+}

@@ -1,10 +1,11 @@
 import type { ReactElement } from "react";
 
+import { Brand } from "@/components/alexandremace/brand";
 import { PageHero } from "@/components/alexandremace/page-hero";
 import { ToolShell } from "@/components/alexandremace/tool-shell";
-import { Brand } from "@/components/alexandremace/brand";
 
-const LOGO = "https://em-content.zobj.net/source/apple/354/high-voltage_26a1.png";
+const LOGO =
+  "https://em-content.zobj.net/source/apple/354/high-voltage_26a1.png";
 
 export const pageHero: {
   name: string;
@@ -49,7 +50,7 @@ export const toolShell: {
           width="3xl"
           className="min-h-0"
         >
-          <p className="py-10 text-sm text-muted-foreground">
+          <p className="py-10 text-muted-foreground text-sm">
             Le contenu de l&apos;outil prend place ici.
           </p>
         </ToolShell>

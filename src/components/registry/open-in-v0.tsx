@@ -32,19 +32,16 @@ export function OpenInV0Button({
 } & ComponentProps<typeof Button>) {
   const url = buildV0Url(registryUrl, title, prompt);
 
-  const handleClick = useCallback(
-    () => {
-      if (process.env.NODE_ENV === "development") {
-        toast.warning("You're on localhost", {
-          description:
-            "Open in v0 does not work in development mode, please deploy first.",
-        });
-      } else {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-    },
-    [url],
-  );
+  const handleClick = useCallback(() => {
+    if (process.env.NODE_ENV === "development") {
+      toast.warning("You're on localhost", {
+        description:
+          "Open in v0 does not work in development mode, please deploy first.",
+      });
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  }, [url]);
 
   return (
     <Button

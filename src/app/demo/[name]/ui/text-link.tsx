@@ -9,7 +9,7 @@ export const textLink: {
   name: "text-link",
   components: {
     Default: (
-      <p className="max-w-md text-sm text-muted-foreground">
+      <p className="max-w-md text-muted-foreground text-sm">
         Les chiffres proviennent de la{" "}
         <TextLink
           href="https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques"

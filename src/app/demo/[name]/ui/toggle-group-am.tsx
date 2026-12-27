@@ -12,11 +12,7 @@ export const toggleGroupAm: {
   name: "toggle-group",
   components: {
     Outline: (
-      <ToggleGroup
-        variant="outline"
-        defaultValue={["b"]}
-        aria-label="Format"
-      >
+      <ToggleGroup variant="outline" defaultValue={["b"]} aria-label="Format">
         <ToggleGroupItem value="a">Gras</ToggleGroupItem>
         <ToggleGroupItem value="b">Italique</ToggleGroupItem>
         <ToggleGroupItem value="c">Souligné</ToggleGroupItem>

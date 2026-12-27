@@ -148,7 +148,11 @@ export default function Home() {
             <code className="inline text-sm tabular-nums">tokens.css</code>
           </p>
 
-          <MCPTabs rootUrl={process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "ui.alexandremace.fr"} />
+          <MCPTabs
+            rootUrl={
+              process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "ui.alexandremace.fr"
+            }
+          />
         </div>
       </div>
 

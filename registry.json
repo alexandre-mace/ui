@@ -62,10 +62,7 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Button et LinkButton sur base Base UI (style base-nova). Écarts au stock : variant outline sur bg-card, hover du secondary en color-mix oklab (l'oklch du stock perd la teinte chaude avec une encre achromatique).",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "src/components/alexandremace/button.tsx",
@@ -79,9 +76,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Champ de saisie sur base Base UI. Écart au stock : halo de focus adouci (ring-ring/25), la bordure ring garde le signal.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "src/components/alexandremace/input.tsx",
@@ -95,9 +90,7 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "Interrupteur accessible sur base Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "src/components/alexandremace/switch.tsx",
@@ -111,9 +104,7 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "Curseur sur base Base UI. Écart au stock : piste plus visible (h-1.5, neutral-300/70) et poignée size-4.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "src/components/alexandremace/slider.tsx",
@@ -127,9 +118,7 @@
       "type": "registry:ui",
       "title": "Text link",
       "description": "Lien texte pour la prose : primary souligné en decoration-primary/40, plein au survol. La voix « action » du kit sans la boîte du bouton (le variant link du bouton garde ses classes de bouton).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "src/components/alexandremace/text-link.tsx",
@@ -143,10 +132,7 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Onglets sur base Base UI. Écart au stock : l'onglet actif est en bg-card, pas bg-background (le stock suppose un fond blanc ; sur notre fond sable, bg-background ne détache pas l'onglet actif de la liste).",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "src/components/alexandremace/tabs.tsx",
@@ -160,9 +146,7 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Étiquette de métadonnée.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": ["class-variance-authority"],
       "files": [
         {
           "path": "src/components/alexandremace/badge.tsx",
@@ -176,9 +160,7 @@
       "type": "registry:ui",
       "title": "Alert",
       "description": "Alerte sur base Base UI. Écarts au stock : trois variants de plus (warning, success, info) sur les tokens du thème, et un lavis coloré en fond plutôt que bg-card (sur nos panneaux déjà en couleur carte, une alerte en bg-card ne se détache plus). La description suit la couleur du variant à 90 % ; info fait exception avec une description en muted, c'est le ton de contexte.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": ["class-variance-authority"],
       "files": [
         {
           "path": "src/components/alexandremace/alert.tsx",
@@ -192,9 +174,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "Case à cocher accessible sur base Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "src/components/alexandremace/checkbox.tsx",
@@ -208,9 +188,7 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "Filet de séparation, horizontal ou vertical, sur base Base UI. Les variantes d'orientation sont écrites en data-[orientation=…] : shadcn cible encore data-horizontal, un attribut booléen que Base UI n'émet plus.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "src/components/alexandremace/separator.tsx",
@@ -231,9 +209,7 @@
           "target": "components/brand.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react"
-      ]
+      "dependencies": ["@base-ui/react"]
     },
     {
       "name": "climatelab-badge",
@@ -247,9 +223,7 @@
           "target": "components/climatelab-badge.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react"
-      ]
+      "dependencies": ["@base-ui/react"]
     },
     {
       "name": "made-with-love",
@@ -263,9 +237,7 @@
           "target": "components/made-with-love.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react"
-      ]
+      "dependencies": ["@base-ui/react"]
     },
     {
       "name": "toggle",
@@ -279,10 +251,7 @@
           "target": "components/ui/toggle.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ]
+      "dependencies": ["@base-ui/react", "class-variance-authority"]
     },
     {
       "name": "toggle-group",
@@ -296,13 +265,8 @@
           "target": "components/ui/toggle-group.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "https://ui.alexandremace.fr/r/toggle.json"
-      ]
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["https://ui.alexandremace.fr/r/toggle.json"]
     },
     {
       "name": "textarea",
@@ -316,9 +280,7 @@
           "target": "components/ui/textarea.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react"
-      ]
+      "dependencies": ["@base-ui/react"]
     },
     {
       "name": "dialog",
@@ -332,12 +294,8 @@
           "target": "components/ui/dialog.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "https://ui.alexandremace.fr/r/button.json"
-      ]
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["https://ui.alexandremace.fr/r/button.json"]
     },
     {
       "name": "input-group",
@@ -351,9 +309,7 @@
           "target": "components/ui/input-group.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://ui.alexandremace.fr/r/button.json",
         "https://ui.alexandremace.fr/r/input.json",
@@ -372,10 +328,7 @@
           "target": "components/ui/command.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://ui.alexandremace.fr/r/dialog.json",
         "https://ui.alexandremace.fr/r/input-group.json"
@@ -386,10 +339,7 @@
       "type": "registry:ui",
       "title": "Search trigger",
       "description": "Déclencheur de la recherche rapide : un bouton qui a l'allure d'un champ (icône, invite, raccourci ⌘K). Il porte lui-même l'écoute du raccourci, pour que les projets cessent de réécrire le même useEffect. À associer au CommandDialog de l'item command.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "src/components/alexandremace/search-trigger.tsx",
@@ -410,9 +360,7 @@
           "target": "components/tag-filter.tsx"
         }
       ],
-      "dependencies": [
-        "@base-ui/react"
-      ]
+      "dependencies": ["@base-ui/react"]
     },
     {
       "name": "typeset",
@@ -463,10 +411,7 @@
       "type": "registry:block",
       "title": "Link card",
       "description": "Carte cliquable : la surface (fond carte, bordure primary/40 au survol) et l'affordance (flèche qui se décale), pas le contenu. Agnostique de ce qu'elle contient, une carte « à données » générique serait une mauvaise abstraction.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "src/components/alexandremace/link-card.tsx",
@@ -480,10 +425,7 @@
       "type": "registry:block",
       "title": "Back to top",
       "description": "Bouton flottant de retour en haut, qui apparaît une fois la page défilée. Seuil et défilement doux paramétrables. Reprend l'allure du bouton outline en taille icône, sans en dépendre.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "src/components/alexandremace/back-to-top.tsx",

@@ -1,16 +1,16 @@
 import type { ReactElement } from "react";
 
 import {
+  SearchTriggerDemo,
+  SearchTriggerWideDemo,
+} from "@/app/demo/[name]/ui/search-trigger-demo";
+import {
   Alert,
   AlertDescription,
   AlertTitle,
 } from "@/components/alexandremace/alert";
 import { BackToTop } from "@/components/alexandremace/back-to-top";
 import { LinkCard } from "@/components/alexandremace/link-card";
-import {
-  SearchTriggerDemo,
-  SearchTriggerWideDemo,
-} from "@/app/demo/[name]/ui/search-trigger-demo";
 
 export const alertDemo: {
   name: string;
@@ -21,7 +21,9 @@ export const alertDemo: {
     Default: (
       <div className="flex w-full max-w-md flex-col gap-3">
         <Alert variant="destructive">
-          <AlertTitle>Il manque 622 TWh d&apos;électricité bas-carbone.</AlertTitle>
+          <AlertTitle>
+            Il manque 622 TWh d&apos;électricité bas-carbone.
+          </AlertTitle>
           <AlertDescription>
             Ces usages ne disparaissent pas : ils restent aux énergies fossiles.
           </AlertDescription>
@@ -58,7 +60,7 @@ export const linkCardDemo: {
     Default: (
       <LinkCard href="https://mix.climatelab.fr" external className="max-w-sm">
         <p className="font-medium">Mix</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-muted-foreground text-sm">
           Construisez le mix électrique français de 2050 dans les bornes
           décrites par RTE.
         </p>
@@ -85,7 +87,7 @@ export const backToTopDemo: {
   name: "back-to-top",
   components: {
     Default: (
-      <div className="relative h-32 w-full max-w-sm min-w-56 rounded-lg border border-dashed">
+      <div className="relative h-32 w-full min-w-56 max-w-sm rounded-lg border border-dashed">
         <BackToTop
           threshold={-1}
           className="pointer-events-auto absolute right-4 bottom-4 translate-y-0 opacity-100"

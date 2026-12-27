@@ -17,7 +17,16 @@
 import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const STOCK = ["switch", "badge", "checkbox", "toggle", "toggle-group", "textarea", "dialog", "command"];
+const STOCK = [
+  "switch",
+  "badge",
+  "checkbox",
+  "toggle",
+  "toggle-group",
+  "textarea",
+  "dialog",
+  "command",
+];
 const DEVIATED = ["button", "slider", "input", "input-group", "tabs", "alert"];
 const APPLY = process.argv.includes("--apply");
 
@@ -35,7 +44,8 @@ let changes = 0;
 for (const name of [...STOCK, ...DEVIATED]) {
   // nos copies utilisent des imports relatifs (./x) portables ; le stock résolu
   // utilise @/components/ui/x : on normalise avant de comparer.
-  const normalize = (code) => code.replaceAll('from "@/components/ui/', 'from "./');
+  const normalize = (code) =>
+    code.replaceAll('from "@/components/ui/', 'from "./');
   const upstream = normalize(readFileSync(fixturePath(name), "utf8"));
   const local = readFileSync(localPath(name), "utf8");
 
