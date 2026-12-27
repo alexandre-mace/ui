@@ -31,6 +31,9 @@ foreground`, `primary` réservé aux actions, `text-pretty` sur les paragraphes 
 prose est `text-link` (souligné `decoration-primary/40`, plein au survol), jamais un `<a>` stylé à la
 main, et jamais le variant `link` du bouton qui garde ses classes de bouton.
 
+**Un tag n'est jamais transparent.** Badge `outline` et filtres portent `bg-card`, comme le bouton
+`outline`. Posé sur une carte, déjà en `bg-card`, un badge `outline` prend `bg-background`.
+
 **Deux pièges du dépôt.** Le chrome du site (`src/components/ui/`) n'est pas le kit et peut dériver
 sans qu'on le voie ; un grep sur `src/` seul manque le dossier `registry/` à la racine. Et quand une
 décision de socle change, penser aux textes de présentation (README, meta description) autant qu'au
