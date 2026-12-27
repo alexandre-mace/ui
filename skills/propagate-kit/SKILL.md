@@ -58,7 +58,7 @@ Diffuse un changement du registry (`~/dev/alex/ui`, publié sur
 
 ## Les consommateurs
 
-`~/dev/alex/portfolio-alex`, `~/dev/alex/climat/{mix,neutral,leclimaten10minutes,footprint,transitions,thermometre,climatelab}`,
+`~/dev/alex/portfolio`, `~/dev/alex/climat/{mix,neutral,leclimaten10minutes,footprint,transition,thermometre,climatelab}`,
 `~/dev/alex/{state-manager,culture,taste,wealth}` : vérifier la liste réelle
 avec `grep -l "@alexandremace" */components.json` avant de partir, elle bouge.
 
